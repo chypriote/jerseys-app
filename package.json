@@ -10,7 +10,10 @@
 		"ci": "npm run ci --workspaces --if-present",
 		"verify": "npm run verify --workspaces --if-present",
 		"test": "npm test --workspaces --if-present",
-		"format": "npm run format --workspaces --if-present"
+		"format": "npm run format --workspaces --if-present",
+		"dev": "npm run dev -w apps/jerseys",
+		"deploy": "npm run deploy -w apps/jerseys",
+		"db:migrate:remote": "npm run db:migrate:remote -w apps/jerseys"
 	},
 	"overrides": {
 		"undici": "^7.30.1",
