@@ -1,0 +1,24 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "jerseys",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": { "OWNER_COOKIE_DOMAIN": "" },
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "jerseys",
+			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "COVERS",
+			"bucket_name": "jerseys-covers"
+		}
+	],
+	"secrets": {
+		"required": ["OWNER_PASSWORD", "JWT_SECRET", "THESPORTSDB_KEY"]
+	}
+}

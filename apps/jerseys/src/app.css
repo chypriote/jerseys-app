@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@universe/universe/universe.css';
+@import '@universe/showcase/showcase.css';
+@source '../../../packages/showcase/src';
+@source '../../../packages/universe/src';
+
+/* "Kit wall" theme (DESIGN.md): the Showcase theme slots, then the tokens only Jerseys has. */
+:root {
+	--sky-50: #eef6ff;
+	--sky-100: #d6e4f7;
+	--sky-200: #c9daf1;
+	--navy-500: #3a4d88;
+	--green-400: #3fd68c;
+	--green-500: #1fbf75;
+	--green-700: #108a52;
+
+	--theme-page: var(--sky-50);
+	--theme-line: var(--sky-100);
+	--theme-ink-dark: var(--sky-50);
+	--theme-accent: light-dark(var(--green-500), var(--green-400));
+	--theme-icon-accent: light-dark(var(--green-700), var(--green-400));
+	--display-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+	--display-style: italic;
+	--display-transform: uppercase;
+	--tracking-label-value: 0.03em;
+	--tracking-caption-value: 0.02em;
+	--heading-page-size: 28px;
+	--heading-popup-size: 24px;
+	--popup-picture-size: 180px;
+
+	--map-country-covered: var(--icon-accent);
+	--map-country-empty: light-dark(var(--sky-200), var(--navy-500));
+	--map-country-absent: var(--border);
+	--map-country-border: var(--card);
+	--map-width-min: 900px;
+	--map-country-border-width: 0.5px;
+}
