@@ -19,6 +19,6 @@
 		}
 	],
 	"secrets": {
-		"required": ["OWNER_PASSWORD", "JWT_SECRET", "THESPORTSDB_KEY"]
+		"required": ["OWNER_PASSWORD", "JWT_SECRET"]
 	}
 }

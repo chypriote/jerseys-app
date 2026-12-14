@@ -12,15 +12,12 @@ You need Node.js 22 or newer.
 npm install
 ```
 
-Put the secrets in `apps/jerseys/.dev.vars` (git-ignored):
+Put the two secrets in `apps/jerseys/.dev.vars` (git-ignored):
 
 ```
 OWNER_PASSWORD=change-me
 JWT_SECRET=change-me-too
-THESPORTSDB_KEY=123
 ```
-
-`123` is the free TheSportsDB test key. It works but returns few rows.
 
 Then:
 
@@ -33,7 +30,7 @@ Open the URL it prints. Sign in on `/login` with `OWNER_PASSWORD`.
 
 ## Deploy to your Cloudflare account
 
-You need a Cloudflare account (free plan) and a TheSportsDB API key.
+You need a Cloudflare account (free plan).
 
 **1. Sign in to Wrangler**
 
@@ -57,19 +54,17 @@ The first command prints a `database_id`. Put it in `apps/jerseys/wrangler.jsonc
 
 Leave `OWNER_COOKIE_DOMAIN` as `""`.
 
-**4. Set the three secrets**
+**4. Set the two secrets**
 
 Still in `apps/jerseys`. Each command asks for the value:
 
 ```
 npx wrangler secret put OWNER_PASSWORD
 npx wrangler secret put JWT_SECRET
-npx wrangler secret put THESPORTSDB_KEY
 ```
 
 - `OWNER_PASSWORD`: the password for `/login`.
 - `JWT_SECRET`: any long random text. `openssl rand -hex 32` makes one.
-- `THESPORTSDB_KEY`: your TheSportsDB key.
 
 **5. Create the tables and deploy**
 
@@ -84,6 +79,10 @@ Wrangler prints the address of your app. Open `/login` on it.
 
 After you update the code, run `npm run db:migrate:remote` again if there is a new file in `apps/jerseys/drizzle/`, then `npm run deploy`.
 
+## Kit picture lookup (optional)
+
+The lookup that finds Kit pictures uses TheSportsDB. It needs an API key in the `THESPORTSDB_KEY` secret. Without it the rest of the app works, and only the lookup fails. Add pictures by hand instead.
+
 ## Checks
 
 ```
@@ -95,5 +94,5 @@ This runs format, lint and type checks, the tests (with a real D1 and R2 in the 
 ## Where things are
 
 - `apps/jerseys/src/lib/server/db/schema.ts`: the database tables. `apps/jerseys/drizzle/`: the migrations.
-- `apps/jerseys/src/lib/server/catalog/`: the rules and the TheSportsDB lookup.
+- `apps/jerseys/src/lib/server/catalog/`: the rules and the TheSportsDB lookup (optional, see below).
 - `apps/jerseys/GLOSSARY.md`: the domain terms. `DESIGN.md`, `TOKENS.md` and `COMPONENTS.md` in the same folder: the look.
